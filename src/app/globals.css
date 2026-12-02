@@ -140,19 +140,6 @@ a.programme-row:hover { background: #ffffff0d; }
   padding: 18px 4.5% 10px;
   scroll-margin-top: 24px;
 }
-.event-night::before {
-  content: "";
-  position: absolute;
-  inset: -6% 0;
-  z-index: 0;
-  pointer-events: none;
-  filter: blur(18px);
-  opacity: .95;
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
-  mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
-  -webkit-mask-size: 100% 100%;
-  mask-size: 100% 100%;
-}
 .event-night .cruise-intro,
 .event-night .ticket-section,
 .event-night .rsvp-notice,
@@ -182,25 +169,10 @@ a.programme-row:hover { background: #ffffff0d; }
   letter-spacing: -.08em;
   color: var(--accent);
 }
-.night-fomo { background: transparent; }
-.night-fomo::before {
-  background:
-    radial-gradient(ellipse 70% 55% at 12% 28%, #e4454526, transparent 70%),
-    radial-gradient(ellipse 45% 35% at 78% 72%, #ffffff0a, transparent 65%),
-    linear-gradient(180deg, #ffffff06 0%, transparent 55%);
-}
 .night-fomo .intro-monogram { color: #ffffffd9; }
-.night-fever { background: transparent; }
-.night-fever::before {
-  background:
-    radial-gradient(ellipse 85% 60% at 88% 18%, #e4454538, transparent 68%),
-    radial-gradient(ellipse 55% 45% at 18% 70%, #e4454520, transparent 70%),
-    linear-gradient(180deg, transparent 8%, #ffffff07 46%, transparent 92%);
-}
 .night-fever .intro-monogram {
   color: var(--accent);
   font-style: italic;
-  text-shadow: 0 0 28px #e4454540;
 }
 .intro-fever {
   grid-template-columns: 2fr 1fr;
