@@ -6,6 +6,7 @@ import { enquiriesConfigured } from "@/lib/table-enquiries";
 import { TableEnquiryForm } from "./TableEnquiryForm";
 import { ExaTicketButton } from "./ExaTicketButton";
 import { RsvpStatus } from "./RsvpStatus";
+import { FollowingParachute } from "./FollowingParachute";
 import { ScrollToEvent } from "./ScrollToEvent";
 
 export function CruiseLanding({ focus }: { focus?: "december-16" | "december-21" } = {}) {
@@ -42,9 +43,7 @@ export function CruiseLanding({ focus }: { focus?: "december-16" | "december-21"
         <h1 id="cruise-title"><span>LAGOS</span><span>LANDING</span></h1>
         <div className="campaign-season"><span>DECEMBER</span><span>2026</span></div>
         <div className="campaign-programme">
-          <div className="poster-parachutist" aria-hidden="true">
-            <Image className="poster-parachutist-art" src="/images/poster/parachutist.png" alt="" width={1199} height={1312} sizes="(max-width: 760px) 190px, 28vw" priority />
-          </div>
+          <FollowingParachute />
           <span className="poster-city-label" aria-hidden="true">LAGOS</span>
           <nav aria-label="December events" className="event-programme">
             <a href="#december-16" className="programme-row programme-fomo">

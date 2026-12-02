@@ -494,3 +494,9 @@ a.programme-row:hover .programme-mark { text-shadow: 0 0 22px #e4454550; }
 
 /* Keep programme labels and links legible above the descending collage. */
 .event-programme { position: relative; z-index: 3; }
+
+/* The live parachute follows scroll; the anchor preserves the poster composition. */
+.poster-parachutist.parachute-anchor { animation: none; opacity: 1; transform: none; translate: none; }
+.parachute-anchor.is-following { visibility: hidden; }
+.following-parachute { position: fixed; top: 0; left: 0; z-index: 2; pointer-events: none; user-select: none; visibility: hidden; will-change: transform; }
+.following-parachute .poster-parachutist-art { animation: none; }
