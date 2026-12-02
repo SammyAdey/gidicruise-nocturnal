@@ -16,4 +16,22 @@ export function bookingUrl(value: string | undefined) {
   }
 }
 
+/** Parse an EXA public event URL into embed checkout inputs. */
+export function exaTicketCheckout(value: string | undefined) {
+  const href = bookingUrl(value);
+  if (!href) return undefined;
+  try {
+    const url = new URL(href);
+    const match = url.pathname.match(/^\/events\/([^/]+)\/?$/);
+    if (!match?.[1]) return undefined;
+    return {
+      href,
+      eventId: decodeURIComponent(match[1]),
+      origin: url.origin,
+    };
+  } catch {
+    return undefined;
+  }
+}
+
 export const rsvpIsOpen = (now = Date.now()) => now >= Date.parse("2026-12-10T00:00:00+01:00");

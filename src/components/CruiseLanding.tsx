@@ -1,13 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
-import { bookingUrl, naira, ticketReleases } from "@/lib/events";
+import { bookingUrl, exaTicketCheckout, naira, ticketReleases } from "@/lib/events";
 import { enquiriesConfigured } from "@/lib/table-enquiries";
 import { TableEnquiryForm } from "./TableEnquiryForm";
+import { ExaTicketButton } from "./ExaTicketButton";
 import { RsvpStatus } from "./RsvpStatus";
 import { ScrollToEvent } from "./ScrollToEvent";
 
 export function CruiseLanding({ focus }: { focus?: "december-16" | "december-21" } = {}) {
-  const ticketUrl = bookingUrl(process.env.GIDICRUISE_DEC21_TICKETS_URL);
+  const tickets = exaTicketCheckout(process.env.GIDICRUISE_DEC21_TICKETS_URL);
   const rsvpUrl = bookingUrl(process.env.GIDICRUISE_DEC16_RSVP_URL);
   const enquiriesAvailable = enquiriesConfigured(process.env);
 
@@ -116,8 +117,17 @@ export function CruiseLanding({ focus }: { focus?: "december-16" | "december-21"
                 <span className="ticket-price">{naira(ticket.price)}</span>
               </div>
             ))}
-            {ticketUrl
-              ? <a className="outline-button ticket-booking" href={ticketUrl}>GET TICKETS FOR 21 DECEMBER</a>
+            {tickets
+              ? (
+                <ExaTicketButton
+                  className="outline-button ticket-booking"
+                  href={tickets.href}
+                  eventId={tickets.eventId}
+                  origin={tickets.origin}
+                >
+                  GET TICKETS FOR 21 DECEMBER
+                </ExaTicketButton>
+              )
               : <p className="form-message">Ticket sales are opening soon. The booking link will appear here when live.</p>}
             <p className="ticket-footnote">Release allocations shown above. Current availability is confirmed at checkout.</p>
           </div>

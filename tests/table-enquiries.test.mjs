@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { rsvpIsOpen, bookingUrl } from '../src/lib/events.ts';
+import { rsvpIsOpen, bookingUrl, exaTicketCheckout } from '../src/lib/events.ts';
 import { validateEnquiry, submitEnquiry } from '../src/lib/table-enquiries.ts';
 
 const valid = { firstName: ' Ada ', lastName: ' Okafor ', email: ' ADA@example.com ', whatsapp: '+234 801 234 5678', eventDate: '2026-12-16', website: '' };
@@ -62,4 +62,15 @@ test('checkout links require HTTPS and cannot embed credentials or executable UR
     assert.equal(bookingUrl(value), undefined);
   }
   assert.equal(bookingUrl('https://checkout.example.com/event'), 'https://checkout.example.com/event');
+});
+
+test('EXA ticket URLs expose event id and origin for the popup embed', () => {
+  assert.deepEqual(exaTicketCheckout('https://exa.theexhibit.co/events/LL-2026-y0civ94vp'), {
+    href: 'https://exa.theexhibit.co/events/LL-2026-y0civ94vp',
+    eventId: 'LL-2026-y0civ94vp',
+    origin: 'https://exa.theexhibit.co',
+  });
+  assert.equal(exaTicketCheckout('https://exa.theexhibit.co/events/LL-2026-y0civ94vp/checkout'), undefined);
+  assert.equal(exaTicketCheckout('https://checkout.example.com/event'), undefined);
+  assert.equal(exaTicketCheckout('http://exa.theexhibit.co/events/LL-2026-y0civ94vp'), undefined);
 });

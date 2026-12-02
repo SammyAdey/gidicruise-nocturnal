@@ -28,7 +28,7 @@ The theme uses bundled Unbounded for extended, heavy display lettering and Archi
 Set these server-only environment variables in `.env.local` and the production host:
 
 - `GIDICRUISE_DEC16_RSVP_URL`: confirmed HTTPS RSVP page. It is only linked on or after December 10.
-- `GIDICRUISE_DEC21_TICKETS_URL`: confirmed HTTPS checkout for the new event. Without it, the site says ticket sales are opening soon.
+- `GIDICRUISE_DEC21_TICKETS_URL`: confirmed HTTPS EXA event URL (`https://exa.theexhibit.co/events/<eventId>`). The site loads EXA’s popup checkout embed from that URL; without it, ticket sales show as opening soon.
 - `GIDICRUISE_ENQUIRIES_URL`: the approved HTTPS enquiry storage endpoint (Apps Script web app `/exec` URL).
 - `GIDICRUISE_ENQUIRIES_SECRET`: a shared secret of at least 32 characters. Never put this in browser code or documentation.
 
@@ -46,8 +46,9 @@ New event created (do not reuse this ID for other campaigns):
 - Dashboard: https://exa-dashboard.theexhibit.co/events/LL-2026-y0civ94vp
 - Public checkout: https://exa.theexhibit.co/events/LL-2026-y0civ94vp
 - Local `.env.local` sets `GIDICRUISE_DEC21_TICKETS_URL` to that public URL
+- Site checkout: EXA popup embed via `https://exa.theexhibit.co/embed/tickets.js` (`ExaTickets.open`), with the public event URL as fallback
 
-Placeholders left as **TBD** until confirmed: venue/full address, start time, description, dress code, which releases should stay active initially (all three currently Available), and inline vs popup checkout preference. Ticket inventory matches the table above. No table packages were added (table sales paused). Inherited fee defaults were left alone.
+Placeholders left as **TBD** until confirmed: venue/full address, start time, description, dress code, and which releases should stay active initially (all three currently Available). Ticket inventory matches the table above. No table packages were added (table sales paused). Inherited fee defaults were left alone.
 
 ## Validation
 
