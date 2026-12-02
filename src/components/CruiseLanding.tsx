@@ -1,27 +1,26 @@
 import Image from "next/image";
 import Link from "next/link";
-import { bookingUrl, naira, tablePackages, ticketReleases, type EventDate } from "@/lib/events";
+import { bookingUrl, naira, ticketReleases } from "@/lib/events";
 import { enquiriesConfigured } from "@/lib/table-enquiries";
 import { TableEnquiryForm } from "./TableEnquiryForm";
 import { RsvpStatus } from "./RsvpStatus";
+import { ScrollToEvent } from "./ScrollToEvent";
 
-export function CruiseLanding({ eventDate = "2026-12-16" }: { eventDate?: EventDate }) {
-  const firstEvent = eventDate === "2026-12-16";
-  const dateLabel = firstEvent ? "16 DECEMBER 2026" : "21 DECEMBER 2026";
-  const eventName = firstEvent ? "“FOMO” Starts Here" : "Tropical Fever";
+export function CruiseLanding({ focus }: { focus?: "december-16" | "december-21" } = {}) {
   const ticketUrl = bookingUrl(process.env.GIDICRUISE_DEC21_TICKETS_URL);
   const rsvpUrl = bookingUrl(process.env.GIDICRUISE_DEC16_RSVP_URL);
   const enquiriesAvailable = enquiriesConfigured(process.env);
 
   return (
     <main className="cruise-landing" id="top">
+      {focus ? <ScrollToEvent id={focus} /> : null}
       <div className="poster-paper" aria-hidden="true" />
       <div className="film-grain" aria-hidden="true" />
-      <a className="skip-link" href="#event-details">Skip to event details</a>
+      <a className="skip-link" href="#december-16">Skip to event details</a>
       <header className="cruise-nav">
         <Link className="cruise-logo" href="/" aria-label="Gidicruise home">GIDICRUISE<span>®</span></Link>
         <span className="nav-note">GOOD TIMES. ON REPEAT.</span>
-        <a className="text-link" href={firstEvent ? "#table-enquiry" : "#tickets"}>{firstEvent ? "TABLE ENQUIRIES" : "TICKETS & TABLES"}</a>
+        <a className="text-link" href="#december-16">TABLE ENQUIRIES</a>
       </header>
 
       <section className="cruise-hero" aria-labelledby="cruise-title">
@@ -36,51 +35,103 @@ export function CruiseLanding({ eventDate = "2026-12-16" }: { eventDate?: EventD
           </div>
           <span className="poster-city-label" aria-hidden="true">LAGOS</span>
           <nav aria-label="December events" className="event-programme">
-            <Link href="/december-16" className="programme-row" aria-current={firstEvent ? "page" : undefined}>
-              <span className="programme-mark" aria-hidden="true">LL</span><span className="programme-name">“FOMO” STARTS HERE</span><span className="programme-date"><strong>16TH</strong><span>DECEMBER</span></span>
-            </Link>
-            <Link href="/december-21" className="programme-row" aria-current={!firstEvent ? "page" : undefined}>
-              <span className="programme-mark" aria-hidden="true">LL</span><span className="programme-name">TROPICAL FEVER</span><span className="programme-date"><strong>21ST</strong><span>DECEMBER</span></span>
-            </Link>
+            <a href="#december-16" className="programme-row programme-fomo">
+              <span className="programme-mark" aria-hidden="true">01</span>
+              <span className="programme-name">“FOMO” STARTS HERE<span className="programme-jump">TABLE ENQUIRIES</span></span>
+              <span className="programme-date"><strong>16TH</strong><span>DECEMBER</span></span>
+            </a>
+            <a href="#december-21" className="programme-row programme-fever">
+              <span className="programme-mark" aria-hidden="true">02</span>
+              <span className="programme-name">TROPICAL FEVER<span className="programme-jump">TICKETS</span></span>
+              <span className="programme-date"><strong>21ST</strong><span>DECEMBER</span></span>
+            </a>
             <div className="programme-row programme-announcement">
-              <span className="programme-mark" aria-hidden="true">LL</span><span className="programme-name">LAST CALL<span className="programme-soon">DETAILS COMING SOON</span></span><span className="programme-date"><strong>28TH</strong><span>DECEMBER</span></span>
+              <span className="programme-mark" aria-hidden="true">03</span>
+              <span className="programme-name">LAST CALL<span className="programme-soon">DETAILS COMING SOON</span></span>
+              <span className="programme-date"><strong>28TH</strong><span>DECEMBER</span></span>
             </div>
           </nav>
-          <div className="campaign-action"><span>{eventName.toUpperCase()} / <em className="accent-fact">{dateLabel}</em></span><a href={firstEvent ? "#table-enquiry" : "#tickets"} className="outline-button">{firstEvent ? "TABLE ENQUIRIES" : "TICKETS & TABLES"}</a></div>
+          <div className="campaign-action">
+            <span>THREE NIGHTS / DETAILS FOR EACH NIGHT BELOW</span>
+            <a href="#december-16" className="outline-button">SEE EVENT DETAILS</a>
+          </div>
         </div>
       </section>
 
-      <section className="cruise-intro" id="event-details" aria-labelledby="intro-title">
-        <div className="intro-caption"><span className="intro-monogram" aria-hidden="true">LL</span><p className="kicker">{dateLabel}</p></div>
-        <div><h2 id="intro-title">{firstEvent ? <>“FOMO”<br />starts here.</> : <>Tropical<br />fever.</>}</h2><p>{firstEvent ? "Join us on 16 December. Enquire about a table below and we’ll be in touch to confirm your reservation." : "Join us on 21 December. Find your ticket release or bring your people together at a table."}</p></div>
-      </section>
+      <div className="event-night night-fomo" id="december-16">
+        <div className="chute-echo chute-echo-fomo" aria-hidden="true">
+          <Image className="chute-echo-art" src="/images/poster/parachutist.png" alt="" width={1199} height={1312} sizes="(max-width: 760px) 140px, 18vw" />
+        </div>
+        <p className="night-index" aria-hidden="true"><span>NIGHT</span><strong>01</strong></p>
+        <section className="cruise-intro event-block" aria-labelledby="intro-16-title">
+          <div className="intro-caption">
+            <span className="intro-monogram" aria-hidden="true">16</span>
+            <p className="kicker">16 DECEMBER 2026 / TABLES</p>
+          </div>
+          <div>
+            <h2 id="intro-16-title">“FOMO”<br />starts here.</h2>
+            <p>Join us on 16 December. Enquire about a table below and we’ll be in touch to confirm your reservation.</p>
+          </div>
+        </section>
 
-      {firstEvent ? <RsvpStatus url={rsvpUrl} /> : <>
+        <RsvpStatus url={rsvpUrl} />
+
+        <section className="ticket-section enquiry-section" id="table-enquiry" aria-labelledby="enquiry-title">
+          <div className="ticket-heading">
+            <p className="kicker">16 DECEMBER / TABLE ENQUIRIES</p>
+            <h2 id="enquiry-title">A table for<br />your people.</h2>
+            <p>ENQUIRE NOW. WE’LL CONFIRM WITH YOU.</p>
+          </div>
+          <TableEnquiryForm available={enquiriesAvailable} />
+        </section>
+      </div>
+
+      <div className="event-night night-fever" id="december-21">
+        <div className="chute-echo chute-echo-fever" aria-hidden="true">
+          <Image className="chute-echo-art" src="/images/poster/parachutist.png" alt="" width={1199} height={1312} sizes="(max-width: 760px) 160px, 22vw" />
+        </div>
+        <p className="night-index" aria-hidden="true"><span>NIGHT</span><strong>02</strong></p>
+        <section className="cruise-intro event-block intro-fever" aria-labelledby="intro-21-title">
+          <div>
+            <h2 id="intro-21-title">Tropical<br />fever.</h2>
+            <p>Join us on 21 December. Find your ticket release and make your landing.</p>
+          </div>
+          <div className="intro-caption">
+            <span className="intro-monogram" aria-hidden="true">21</span>
+            <p className="kicker">21 DECEMBER 2026 / TICKETS</p>
+          </div>
+        </section>
+
         <section className="ticket-section" id="tickets" aria-labelledby="tickets-title">
-          <div className="ticket-heading"><p className="kicker">21 DECEMBER / TICKETS</p><h2 id="tickets-title">Make your<br />landing.</h2><p>300 TICKETS ACROSS THREE RELEASES</p></div>
+          <div className="ticket-heading">
+            <p className="kicker">21 DECEMBER / TICKETS</p>
+            <h2 id="tickets-title">Make your<br />landing.</h2>
+            <p>300 TICKETS ACROSS THREE RELEASES</p>
+          </div>
           <div className="ticket-options">
             <p className="booking-note">Find your release.</p>
-            {ticketReleases.map(ticket => <div className="ticket-row" key={ticket.name}><span>{ticket.name}<span className="ticket-description">{ticket.quantity} TICKETS ALLOCATED</span></span><span className="ticket-price">{naira(ticket.price)}</span></div>)}
-            {ticketUrl ? <a className="outline-button ticket-booking" href={ticketUrl}>GET TICKETS FOR 21 DECEMBER</a> : <p className="form-message">Ticket sales are opening soon. The booking link will appear here when live.</p>}
+            {ticketReleases.map(ticket => (
+              <div className="ticket-row" key={ticket.name}>
+                <span>{ticket.name}<span className="ticket-description">{ticket.quantity} TICKETS ALLOCATED</span></span>
+                <span className="ticket-price">{naira(ticket.price)}</span>
+              </div>
+            ))}
+            {ticketUrl
+              ? <a className="outline-button ticket-booking" href={ticketUrl}>GET TICKETS FOR 21 DECEMBER</a>
+              : <p className="form-message">Ticket sales are opening soon. The booking link will appear here when live.</p>}
             <p className="ticket-footnote">Release allocations shown above. Current availability is confirmed at checkout.</p>
           </div>
         </section>
-        <section className="table-section" aria-labelledby="tables-title">
-          <div className="section-heading"><p className="kicker">21 DECEMBER / TABLE PACKAGES</p><h2 id="tables-title">Bring your people.</h2></div>
-          <div className="table-packages">{tablePackages.map(pkg => <article className="table-package" key={pkg.id}>
-            <div className="table-package-top"><h3>{pkg.name}</h3><span>{pkg.guests} PEOPLE</span></div>
-            <p className="package-total">{naira(pkg.total)}<span>TOTAL PACKAGE</span></p>
-            <dl><div><dt>Spend</dt><dd>{naira(pkg.spend)}</dd></div><div><dt>Reservation</dt><dd>{naira(pkg.reservation)}</dd></div></dl>
-            <a href="#table-enquiry" className="package-enquiry">ENQUIRE ABOUT A TABLE</a>
-          </article>)}</div>
-        </section>
-      </>}
+      </div>
 
-      <section className="ticket-section enquiry-section" id="table-enquiry" aria-labelledby="enquiry-title">
-        <div className="ticket-heading"><p className="kicker">{dateLabel} / TABLE ENQUIRIES</p><h2 id="enquiry-title">A table for<br />your people.</h2><p>ENQUIRE NOW. WE’LL CONFIRM WITH YOU.</p></div>
-        <TableEnquiryForm key={eventDate} eventDate={eventDate} available={enquiriesAvailable} />
-      </section>
-      <footer className="cruise-footer"><Link href="/" className="cruise-logo">GIDICRUISE<span>®</span></Link><span>LAGOS LANDING / DECEMBER 2026</span><a href="#top">BACK TO TOP</a></footer>
+      <footer className="cruise-footer">
+        <div className="chute-echo chute-echo-footer" aria-hidden="true">
+          <Image className="chute-echo-art" src="/images/poster/parachutist.png" alt="" width={1199} height={1312} sizes="120px" />
+        </div>
+        <Link href="/" className="cruise-logo">GIDICRUISE<span>®</span></Link>
+        <span>LAGOS LANDING / DECEMBER 2026</span>
+        <a href="#top">BACK TO TOP</a>
+      </footer>
     </main>
   );
 }

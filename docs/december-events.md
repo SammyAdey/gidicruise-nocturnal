@@ -1,8 +1,10 @@
 # December 2026 events
 
-The homepage and `/december-16` promote December 16; `/december-21` promotes December 21. Legacy `/ovmbr` and `/nocturnal` routes redirect to the homepage for compatibility with older links. Old 2025 checkout links have been removed.
+The homepage shows the full Lagos Landing programme. Both December 16 and December 21 details live on one page; `/december-16` and `/december-21` open that same page and scroll to the matching night. Legacy `/ovmbr` and `/nocturnal` routes redirect to the homepage for compatibility with older links. Old 2025 checkout links have been removed.
 
 December 16 collects **table enquiries**, not confirmed reservations or RSVP entries: first name, last name, email address, WhatsApp number. The confirmation copy tells guests the team will follow up. Limited RSVP is a separate link, hidden until December 10, 2026 at 00:00 Africa/Lagos (UTC+01:00). This midnight time is an implementation assumption; adjust `RsvpStatus.tsx` if a different launch time is required. The page never announces live RSVP without a configured URL.
+
+December 21 is **tickets only**. There are no table packages or table enquiries for that night.
 
 December 21 ticket inventory to create on the ticketing platform:
 
@@ -14,13 +16,6 @@ December 21 ticket inventory to create on the ticketing platform:
 | Total | | 300 |
 
 Allocations are not live remaining stock. Checkout must own inventory, release scheduling, and payment confirmation. No event has been created on an external platform by this code change. Platform/account, venue, times, checkout URL, release opening rules, and applicable fees remain to be confirmed.
-
-| Table | Total (NGN) | Spend (NGN) | Reservation (NGN) | People |
-| --- | ---: | ---: | ---: | ---: |
-| Cabana | 2,000,000 | 1,600,000 | 400,000 | 12 |
-| Terrace | 1,750,000 | 1,400,000 | 350,000 | 10 |
-| Pool Side | 1,500,000 | 1,200,000 | 300,000 | 8 |
-| Pool Side | 1,000,000 | 800,000 | 200,000 | 6 |
 
 ## Campaign identity
 
@@ -34,15 +29,26 @@ Set these server-only environment variables in `.env.local` and the production h
 
 - `GIDICRUISE_DEC16_RSVP_URL`: confirmed HTTPS RSVP page. It is only linked on or after December 10.
 - `GIDICRUISE_DEC21_TICKETS_URL`: confirmed HTTPS checkout for the new event. Without it, the site says ticket sales are opening soon.
-- `GIDICRUISE_ENQUIRIES_URL`: the approved HTTPS enquiry storage endpoint.
+- `GIDICRUISE_ENQUIRIES_URL`: the approved HTTPS enquiry storage endpoint (Apps Script web app `/exec` URL).
 - `GIDICRUISE_ENQUIRIES_SECRET`: a shared secret of at least 32 characters. Never put this in browser code or documentation.
 
-Table enquiry submission is disabled until the storage endpoint and secret are configured. No enquiry data is written to browser storage, local files, or Solace’s existing guestlist. An external storage destination still needs to be chosen and connected.
+No enquiry data is written to browser storage, local files, or Solace’s existing guestlist. Storage is a **new** Google Sheet + Apps Script project; see `docs/table-enquiries-setup.md`. Local `.env.local` is configured and live Sheet persistence has been verified; production host env and website deploy remain separate.
 
-The Next.js route `POST /api/table-enquiries` validates the fields, event date and optional December 21 table preference. It sends server-to-server JSON containing `firstName`, `lastName`, `email`, `whatsapp`, `eventDate`, `tablePackage`, `secret`, `source: "gidicruise-website"`, `type: "table-enquiry"`. The receiving endpoint must durably store the enquiry before returning HTTP success and `{ "ok": true, "status": "saved" }` or `{ "ok": true, "status": "existing" }`. It should deduplicate retries by normalized email + event date + table preference and keep first/last names and phone numbers as text. Failed/unconfirmed writes never display success. Deploy a Next.js server runtime; a static export cannot serve this endpoint.
+The Next.js route `POST /api/table-enquiries` validates the fields for **December 16 only**. It sends server-to-server JSON containing `firstName`, `lastName`, `email`, `whatsapp`, `eventDate: "2026-12-16"`, `tablePackage: ""`, `secret`, `source: "gidicruise-website"`, `type: "table-enquiry"`. The receiving endpoint must durably store the enquiry before returning HTTP success and `{ "ok": true, "status": "saved" }` or `{ "ok": true, "status": "existing" }`. It should deduplicate retries by normalized email + event date and keep first/last names and phone numbers as text. Failed/unconfirmed writes never display success. Deploy a Next.js server runtime; a static export cannot serve this endpoint.
 
-The site does not automatically create or charge for table reservations. December 21 table enquiries include an optional preference so the team can follow up.
+The site does not automatically create or charge for table reservations. December 21 table sales stay paused; that night is ticket checkout only.
+
+## EXA December 21 event
+
+New event created (do not reuse this ID for other campaigns):
+
+- Event ID: `LL-2026-y0civ94vp`
+- Dashboard: https://exa-dashboard.theexhibit.co/events/LL-2026-y0civ94vp
+- Public checkout: https://exa.theexhibit.co/events/LL-2026-y0civ94vp
+- Local `.env.local` sets `GIDICRUISE_DEC21_TICKETS_URL` to that public URL
+
+Placeholders left as **TBD** until confirmed: venue/full address, start time, description, dress code, which releases should stay active initially (all three currently Available), and inline vs popup checkout preference. Ticket inventory matches the table above. No table packages were added (table sales paused). Inherited fee defaults were left alone.
 
 ## Validation
 
-Run `node --experimental-strip-types --test tests/table-enquiries.test.mjs` and `npm run build`. Unit tests mock the storage endpoint; live persistence requires the approved destination and credentials. After connecting it, verify an enquiry appears in storage, a retry does not duplicate it, a failed write retains entered form data, and enquiries for December 16 and 21 are kept distinct.
+Run `node --test tests/apps-script.test.mjs`, `node --experimental-strip-types --test tests/table-enquiries.test.mjs`, and `npm run build`. Unit tests mock the storage endpoint and Apps Script runtime; live persistence requires the approved destination and credentials. After connecting it, verify an enquiry appears in storage, a retry does not duplicate it, a failed write retains entered form data, and December 21 payloads are rejected.

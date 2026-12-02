@@ -6,13 +6,12 @@ import { validateEnquiry, submitEnquiry } from '../src/lib/table-enquiries.ts';
 const valid = { firstName: ' Ada ', lastName: ' Okafor ', email: ' ADA@example.com ', whatsapp: '+234 801 234 5678', eventDate: '2026-12-16', website: '' };
 const env = { GIDICRUISE_ENQUIRIES_URL: 'https://storage.example.com/enquiries', GIDICRUISE_ENQUIRIES_SECRET: 'x'.repeat(32) };
 
-test('normalizes contact details and distinguishes event enquiries', () => {
+test('normalizes contact details for December 16 table enquiries', () => {
   assert.deepEqual(validateEnquiry(valid), { firstName: 'Ada', lastName: 'Okafor', email: 'ada@example.com', whatsapp: '+234 801 234 5678', eventDate: '2026-12-16', tablePackage: '' });
-  assert.equal(validateEnquiry({ ...valid, eventDate: '2026-12-21', tablePackage: 'poolside-6' }).tablePackage, 'poolside-6');
 });
 
-test('rejects missing fields, malformed phone, unsupported events and table preferences', () => {
-  for (const changes of [{ firstName: '' }, { lastName: '' }, { email: 'no' }, { whatsapp: '---' }, { whatsapp: '+1' }, { whatsapp: '1234567890123456' }, { whatsapp: 2348012345678 }, { eventDate: '2025-12-16' }, { tablePackage: 'cabana' }, { eventDate: '2026-12-21', tablePackage: 'unknown' }, { website: 'spam' }, { firstName: 'Ada\nTest' }]) {
+test('rejects missing fields, malformed phone, December 21 and table preferences', () => {
+  for (const changes of [{ firstName: '' }, { lastName: '' }, { email: 'no' }, { whatsapp: '---' }, { whatsapp: '+1' }, { whatsapp: '1234567890123456' }, { whatsapp: 2348012345678 }, { eventDate: '2025-12-16' }, { eventDate: '2026-12-21' }, { tablePackage: 'cabana' }, { website: 'spam' }, { firstName: 'Ada\nTest' }]) {
     assert.equal(validateEnquiry({ ...valid, ...changes }), null, JSON.stringify(changes));
   }
 });

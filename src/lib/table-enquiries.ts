@@ -3,12 +3,11 @@ export type Enquiry = {
   lastName: string;
   email: string;
   whatsapp: string;
-  eventDate: "2026-12-16" | "2026-12-21";
+  eventDate: "2026-12-16";
   tablePackage: string;
 };
 
 type EnquiryEnvironment = Record<string, string | undefined>;
-const packages = ["cabana", "terrace", "poolside-8", "poolside-6"];
 
 export function validateEnquiry(body: unknown): Enquiry | null {
   if (!body || typeof body !== "object" || Array.isArray(body)) return null;
@@ -16,13 +15,13 @@ export function validateEnquiry(body: unknown): Enquiry | null {
   const fields = ["firstName", "lastName", "email", "whatsapp", "eventDate"];
   if (fields.some(key => typeof data[key] !== "string") || (data.website !== undefined && data.website !== "")) return null;
   if (data.tablePackage !== undefined && typeof data.tablePackage !== "string") return null;
-  if (data.eventDate !== "2026-12-16" && data.eventDate !== "2026-12-21") return null;
+  if (data.eventDate !== "2026-12-16") return null;
   const value: Enquiry = {
     firstName: (data.firstName as string).trim(),
     lastName: (data.lastName as string).trim(),
     email: (data.email as string).trim().toLowerCase(),
     whatsapp: (data.whatsapp as string).trim(),
-    eventDate: data.eventDate,
+    eventDate: "2026-12-16",
     tablePackage: typeof data.tablePackage === "string" ? data.tablePackage : "",
   };
   const digits = value.whatsapp.replace(/\D/g, "");
@@ -30,8 +29,7 @@ export function validateEnquiry(body: unknown): Enquiry | null {
     value.email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.email) ||
     value.whatsapp.length > 40 || !/^\+?[\d\s().-]+$/.test(value.whatsapp) || digits.length < 7 || digits.length > 15 ||
     Object.values(value).some(v => /[\u0000-\u001f\u007f]/.test(v)) ||
-    (value.tablePackage !== "" && !packages.includes(value.tablePackage)) ||
-    (value.eventDate === "2026-12-16" && value.tablePackage !== "")) return null;
+    value.tablePackage !== "") return null;
   return value;
 }
 
