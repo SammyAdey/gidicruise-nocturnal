@@ -1,8 +1,5 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { AudioProvider } from "@/components/AudioProvider";
-import { FloatingAudioButton } from "@/components/FloatingAudioButton";
-
 export const metadata: Metadata = {
   metadataBase: new URL("https://gidicruise.com"),
   title: "Lagos Landing — Gidicruise | December 2026",
@@ -34,10 +31,7 @@ export default function RootLayout({
       <body
         className="antialiased"
       >
-        <AudioProvider>
-          {children}
-          <FloatingAudioButton />
-        </AudioProvider>
+        {children}
       </body>
     </html>
   );

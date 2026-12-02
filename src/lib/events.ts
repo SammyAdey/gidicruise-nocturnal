@@ -4,6 +4,13 @@ export const ticketReleases = [
   { name: "Final Release", price: 50_000 },
 ];
 
+export const tablePackages = [
+  { id: "cabana", name: "Cabana", total: 2_000_000, spend: 1_600_000, reservation: 400_000, guests: 12 },
+  { id: "terrace", name: "Terrace", total: 1_750_000, spend: 1_400_000, reservation: 350_000, guests: 10 },
+  { id: "poolside-8", name: "Pool Side", total: 1_500_000, spend: 1_200_000, reservation: 300_000, guests: 8 },
+  { id: "poolside-6", name: "Pool Side", total: 1_000_000, spend: 800_000, reservation: 200_000, guests: 6 },
+];
+
 export const naira = (amount: number) => `₦${amount.toLocaleString("en-NG")}`;
 
 export function bookingUrl(value: string | undefined) {

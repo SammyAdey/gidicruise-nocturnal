@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { bookingUrl, exaTicketCheckout, naira, ticketReleases } from "@/lib/events";
+import { bookingUrl, exaTicketCheckout, naira, tablePackages, ticketReleases } from "@/lib/events";
 import { enquiryEnvironment, siteConfig } from "@/lib/site-config";
 import { enquiriesConfigured } from "@/lib/table-enquiries";
 import { TableEnquiryForm } from "./TableEnquiryForm";
@@ -54,7 +54,7 @@ export function CruiseLanding({ focus }: { focus?: "december-16" | "december-21"
             </a>
             <a href="#december-21" className="programme-row programme-fever">
               <span className="programme-mark" aria-hidden="true">02</span>
-              <span className="programme-name">TROPICAL FEVER<span className="programme-jump">TICKETS</span></span>
+              <span className="programme-name">TROPICAL FEVER<span className="programme-jump">TICKETS & TABLES</span></span>
               <span className="programme-date"><strong>21<span className="date-ordinal">st</span></strong><span>DECEMBER</span></span>
             </a>
             <div className="programme-row programme-announcement">
@@ -106,11 +106,11 @@ export function CruiseLanding({ focus }: { focus?: "december-16" | "december-21"
         <section className="cruise-intro event-block intro-fever" aria-labelledby="intro-21-title">
           <div>
             <h2 id="intro-21-title">Tropical<br />fever.</h2>
-            <p>Join us on 21 December. Find your ticket release and make your landing.</p>
+            <p>Join us on 21 December. Find your ticket release or bring your people together at a table.</p>
           </div>
           <div className="intro-caption">
             <span className="intro-monogram" aria-hidden="true">21<span className="intro-ordinal">st</span></span>
-            <p className="kicker">21 DECEMBER 2026 / TICKETS</p>
+            <p className="kicker">21 DECEMBER 2026 / TICKETS & TABLES</p>
           </div>
         </section>
 
@@ -141,6 +141,37 @@ export function CruiseLanding({ focus }: { focus?: "december-16" | "december-21"
               )
               : <p className="form-message">Ticket sales are opening soon. The booking link will appear here when live.</p>}
           </div>
+        </section>
+
+        <section className="table-section" aria-labelledby="tables-title">
+          <div className="section-heading">
+            <p className="kicker">21 DECEMBER / TABLE PACKAGES</p>
+            <h2 id="tables-title">Bring your people.</h2>
+          </div>
+          <div className="table-packages">
+            {tablePackages.map(pkg => (
+              <article className="table-package" key={pkg.id}>
+                <div className="table-package-top"><h3>{pkg.name}</h3><span>{pkg.guests} PEOPLE</span></div>
+                <p className="package-total">{naira(pkg.total)}<span>TOTAL PACKAGE</span></p>
+                <dl>
+                  <div><dt>Spend</dt><dd>{naira(pkg.spend)}</dd></div>
+                  <div><dt>Reservation</dt><dd>{naira(pkg.reservation)}</dd></div>
+                </dl>
+              </article>
+            ))}
+          </div>
+          {tickets
+            ? (
+              <ExaTicketButton
+                className="outline-button ticket-booking"
+                href={tickets.href}
+                eventId={tickets.eventId}
+                origin={tickets.origin}
+              >
+                BOOK A TABLE FOR 21 DECEMBER
+              </ExaTicketButton>
+            )
+            : null}
         </section>
       </div>
 

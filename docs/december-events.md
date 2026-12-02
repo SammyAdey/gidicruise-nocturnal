@@ -4,7 +4,14 @@ The homepage shows the full Lagos Landing programme. Both December 16 and Decemb
 
 December 16 collects **table enquiries**, not confirmed reservations or RSVP entries: first name, last name, email address, WhatsApp number. The confirmation copy tells guests the team will follow up. Limited RSVP is a separate link, hidden until December 10, 2026 at 00:00 Africa/Lagos (UTC+01:00). This midnight time is an implementation assumption; adjust `RsvpStatus.tsx` if a different launch time is required. The page never announces live RSVP without a configured URL.
 
-December 21 is **tickets only**. There are no table packages or table enquiries for that night.
+December 21 shows **tickets and table packages**. There is no table enquiry form for that night.
+
+| Table | Total (NGN) | Spend (NGN) | Reservation (NGN) | People |
+| --- | ---: | ---: | ---: | ---: |
+| Cabana | 2,000,000 | 1,600,000 | 400,000 | 12 |
+| Terrace | 1,750,000 | 1,400,000 | 350,000 | 10 |
+| Pool Side | 1,500,000 | 1,200,000 | 300,000 | 8 |
+| Pool Side | 1,000,000 | 800,000 | 200,000 | 6 |
 
 December 21 ticket inventory to create on the ticketing platform:
 
@@ -36,7 +43,7 @@ No enquiry data is written to browser storage, local files, or Solace’s existi
 
 The Next.js route `POST /api/table-enquiries` validates the fields for **December 16 only**. It sends server-to-server JSON containing `firstName`, `lastName`, `email`, `whatsapp`, `eventDate: "2026-12-16"`, `tablePackage: ""`, `secret`, `source: "gidicruise-website"`, `type: "table-enquiry"`. The receiving endpoint must durably store the enquiry before returning HTTP success and `{ "ok": true, "status": "saved" }` or `{ "ok": true, "status": "existing" }`. It should deduplicate retries by normalized email + event date and keep first/last names and phone numbers as text. Failed/unconfirmed writes never display success. Deploy a Next.js server runtime; a static export cannot serve this endpoint.
 
-The site does not automatically create or charge for table reservations. December 21 table sales stay paused; that night is ticket checkout only.
+The site does not automatically create or charge for table reservations. December 21 tables are sold through the same EXA checkout as tickets; the site's "Book a table" button opens that checkout.
 
 ## EXA December 21 event
 
@@ -48,7 +55,7 @@ New event created (do not reuse this ID for other campaigns):
 - Local `.env.local` sets `GIDICRUISE_DEC21_TICKETS_URL` to that public URL
 - Site checkout: EXA popup embed via `https://exa.theexhibit.co/embed/tickets.js` (`ExaTickets.open`), with the public event URL as fallback
 
-Placeholders left as **TBD** until confirmed: venue/full address, start time, description, dress code, and which releases should stay active initially (all three currently Available). Ticket inventory matches the table above. No table packages were added (table sales paused). Inherited fee defaults were left alone.
+Venue/full address, description and dress code are **TBA**; the public checkout displays “Time to be announced” for the unset start time. Confirmed setup: all three ticket releases on sale together; one table per package; checkout charges the full package total. Ticket inventory matches the table above. Pool Side packages are listed in EXA as “Pool Side (8)” and “Pool Side (6)”. Inherited fee defaults were left alone.
 
 ## Validation
 
