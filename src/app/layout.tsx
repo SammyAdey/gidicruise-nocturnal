@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     description: "Gidicruise × Duretti Confetti × The Beat Group. Your December starts here.",
     url: "https://gidicruise.com",
     siteName: "Gidicruise",
-    images: [{ url: "/images/lagos-landing-2026.png", width: 1080, height: 1350, alt: "Lagos Landing — December 2026 event poster" }],
+    images: [{ url: "/images/og-lagos-landing.png", width: 1200, height: 630, alt: "Lagos Landing — December 16, 21 and 28, 2026" }],
     locale: "en_NG",
     type: "website",
   },
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Lagos Landing — December 2026",
     description: "Gidicruise × Duretti Confetti × The Beat Group present Lagos Landing.",
-    images: ["/images/lagos-landing-2026.png"],
+    images: ["/images/og-lagos-landing.png"],
   },
 };
 
