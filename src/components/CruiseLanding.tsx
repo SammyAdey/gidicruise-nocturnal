@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { bookingUrl, exaTicketCheckout, naira, tablePackages, ticketReleases } from "@/lib/events";
+import { bookingUrl, exaTicketCheckout } from "@/lib/events";
 import { enquiryEnvironment, siteConfig } from "@/lib/site-config";
 import { enquiriesConfigured } from "@/lib/table-enquiries";
 import { TableEnquiryForm } from "./TableEnquiryForm";
@@ -106,7 +106,7 @@ export function CruiseLanding({ focus }: { focus?: "december-16" | "december-21"
         <section className="cruise-intro event-block intro-fever" aria-labelledby="intro-21-title">
           <div>
             <h2 id="intro-21-title">Tropical<br />fever.</h2>
-            <p>Join us on 21 December. Find your ticket release or bring your people together at a table.</p>
+            <p>Join us on 21 December. Get your tickets or book a table for your people.</p>
           </div>
           <div className="intro-caption">
             <span className="intro-monogram" aria-hidden="true">21<span className="intro-ordinal">st</span></span>
@@ -116,18 +116,10 @@ export function CruiseLanding({ focus }: { focus?: "december-16" | "december-21"
 
         <section className="ticket-section" id="tickets" aria-labelledby="tickets-title">
           <div className="ticket-heading">
-            <p className="kicker">21 DECEMBER / TICKETS</p>
+            <p className="kicker">21 DECEMBER / TICKETS & TABLES</p>
             <h2 id="tickets-title">Make your<br />landing.</h2>
-            <p>THREE RELEASES</p>
           </div>
           <div className="ticket-options">
-            <p className="booking-note">Find your release.</p>
-            {ticketReleases.map(ticket => (
-              <div className="ticket-row" key={ticket.name}>
-                <span>{ticket.name}</span>
-                <span className="ticket-price">{naira(ticket.price)}</span>
-              </div>
-            ))}
             {tickets
               ? (
                 <ExaTicketButton
@@ -136,42 +128,11 @@ export function CruiseLanding({ focus }: { focus?: "december-16" | "december-21"
                   eventId={tickets.eventId}
                   origin={tickets.origin}
                 >
-                  GET TICKETS FOR 21 DECEMBER
+                  GET TICKETS & TABLES
                 </ExaTicketButton>
               )
-              : <p className="form-message">Ticket sales are opening soon. The booking link will appear here when live.</p>}
+              : <p className="form-message">Bookings are opening soon. The checkout link will appear here when live.</p>}
           </div>
-        </section>
-
-        <section className="table-section" aria-labelledby="tables-title">
-          <div className="section-heading">
-            <p className="kicker">21 DECEMBER / TABLE PACKAGES</p>
-            <h2 id="tables-title">Bring your people.</h2>
-          </div>
-          <div className="table-packages">
-            {tablePackages.map(pkg => (
-              <article className="table-package" key={pkg.id}>
-                <div className="table-package-top"><h3>{pkg.name}</h3><span>{pkg.guests} PEOPLE</span></div>
-                <p className="package-total">{naira(pkg.total)}<span>TOTAL PACKAGE</span></p>
-                <dl>
-                  <div><dt>Spend</dt><dd>{naira(pkg.spend)}</dd></div>
-                  <div><dt>Reservation</dt><dd>{naira(pkg.reservation)}</dd></div>
-                </dl>
-              </article>
-            ))}
-          </div>
-          {tickets
-            ? (
-              <ExaTicketButton
-                className="outline-button ticket-booking"
-                href={tickets.href}
-                eventId={tickets.eventId}
-                origin={tickets.origin}
-              >
-                BOOK A TABLE FOR 21 DECEMBER
-              </ExaTicketButton>
-            )
-            : null}
         </section>
       </div>
 

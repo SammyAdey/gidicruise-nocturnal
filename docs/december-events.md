@@ -4,7 +4,7 @@ The homepage shows the full Lagos Landing programme. Both December 16 and Decemb
 
 December 16 collects **table enquiries**, not confirmed reservations or RSVP entries: first name, last name, email address, WhatsApp number. The confirmation copy tells guests the team will follow up. Limited RSVP is a separate link, hidden until December 10, 2026 at 00:00 Africa/Lagos (UTC+01:00). This midnight time is an implementation assumption; adjust `RsvpStatus.tsx` if a different launch time is required. The page never announces live RSVP without a configured URL.
 
-December 21 shows **tickets and table packages**. There is no table enquiry form for that night.
+December 21 has one **Get tickets & tables** button opening the EXA checkout popup. Ticket and table prices are displayed only inside checkout, not on the website. There is no table enquiry form for that night.
 
 | Table | Total (NGN) | Spend (NGN) | Reservation (NGN) | People |
 | --- | ---: | ---: | ---: | ---: |
@@ -55,7 +55,7 @@ New event created (do not reuse this ID for other campaigns):
 - Local `.env.local` sets `GIDICRUISE_DEC21_TICKETS_URL` to that public URL
 - Site checkout: EXA popup embed via `https://exa.theexhibit.co/embed/tickets.js` (`ExaTickets.open`), with the public event URL as fallback
 
-Venue/full address, description and dress code are **TBA**; the public checkout displays “Time to be announced” for the unset start time. Confirmed setup: all three ticket releases on sale together; one table per package; checkout charges the full package total. Ticket inventory matches the table above. Pool Side packages are listed in EXA as “Pool Side (8)” and “Pool Side (6)”. Inherited fee defaults were left alone.
+Venue/full address, description and dress code are **TBA**; the public checkout displays “Time to be announced” for the unset start time. Confirmed setup: only Early Bird active; First Release and Final Release are inactive and will be enabled manually after Early Bird sells out; one table per package; checkout charges the full package total. Ticket inventory matches the table above. Pool Side packages are listed in EXA as “Pool Side (8)” and “Pool Side (6)”. Inherited fee defaults were left alone.
 
 ## Validation
 
