@@ -40,10 +40,8 @@ export const AudioProvider = ({ children }: { children: ReactNode }) => {
   const getAudioSrc = useCallback(() => {
     if (pathname?.includes("/nocturnal")) {
       return "/audio/wuse2.mp3";
-    } else if (pathname?.includes("/ovmbr") || pathname === "/") {
-      return "/audio/odeal.mp3";
     }
-    return "";
+    return "/audio/odeal.mp3";
   }, [pathname]);
 
   const audioSrc = getAudioSrc();

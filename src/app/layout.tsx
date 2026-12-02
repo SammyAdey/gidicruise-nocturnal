@@ -1,45 +1,26 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { AudioProvider } from "@/components/AudioProvider";
 import { FloatingAudioButton } from "@/components/FloatingAudioButton";
 
-const geistSans = Geist({
-	variable: "--font-geist-sans",
-	subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-	variable: "--font-geist-mono",
-	subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
-  title: "Gidicruise",
-  description: "GIDICRUISE NOCTURNAL & OVMBR CRUISE!",
+  metadataBase: new URL("https://gidicruise.com"),
+  title: "Lagos Landing — Gidicruise | December 2026",
+  description: "Gidicruise × Duretti Confetti × The Beat Group present Lagos Landing. December 16, 21 & 28, 2026.",
   openGraph: {
-    title: "Gidicruise",
-    description: "GIDICRUISE NOCTURNAL & OVMBR CRUISE!",
+    title: "Lagos Landing — December 2026",
+    description: "Gidicruise × Duretti Confetti × The Beat Group. Your December starts here.",
     url: "https://gidicruise.com",
     siteName: "Gidicruise",
-    images: [
-      {
-        url: "https://res.cloudinary.com/temidayo-falomo/image/upload/v1764264082/opengraph-imae_ys0ynx.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Gidicruise - NOCTURNAL & OVMBR CRUISE",
-      },
-    ],
-    locale: "en_US",
+    images: [{ url: "/images/lagos-landing-2026.png", width: 1080, height: 1350, alt: "Lagos Landing — December 2026 event poster" }],
+    locale: "en_NG",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Gidicruise",
-    description: "GIDICRUISE NOCTURNAL & OVMBR CRUISE!",
-    images: [
-      "https://res.cloudinary.com/temidayo-falomo/image/upload/v1764264082/opengraph-imae_ys0ynx.jpg",
-    ],
+    title: "Lagos Landing — December 2026",
+    description: "Gidicruise × Duretti Confetti × The Beat Group present Lagos Landing.",
+    images: ["/images/lagos-landing-2026.png"],
   },
 };
 
@@ -51,7 +32,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className="antialiased"
       >
         <AudioProvider>
           {children}
