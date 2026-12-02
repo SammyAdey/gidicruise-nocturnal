@@ -26,7 +26,20 @@ export function CruiseLanding({ focus }: { focus?: "december-16" | "december-21"
 
       <section className="cruise-hero" aria-labelledby="cruise-title">
         <div className="poster-backdrop" aria-hidden="true" />
-        <p className="presenter-credit">GIDICRUISE <span>×</span> DURETTI CONFETTI <span>×</span> THE BEAT GROUP</p>
+        <ul className="partner-logos" aria-label="Presented by">
+          <li>
+            <Image className="partner-logo partner-logo-gidi" src="/images/partners/gidicruise.png" alt="Gidicruise" width={1024} height={162} sizes="(max-width: 760px) 42vw, 220px" priority />
+          </li>
+          <li>
+            <Image className="partner-logo partner-logo-duretti" src="/images/partners/duretti-confetti.png" alt="Duretti Confetti" width={1024} height={471} sizes="(max-width: 760px) 38vw, 200px" priority />
+          </li>
+          <li>
+            <Image className="partner-logo partner-logo-beat" src="/images/partners/the-beat-group.png" alt="The Beat Group" width={799} height={674} sizes="(max-width: 760px) 28vw, 132px" priority />
+          </li>
+          <li>
+            <Image className="partner-logo partner-logo-clones" src="/images/partners/clones.png" alt="Clones" width={545} height={820} sizes="(max-width: 760px) 22vw, 100px" priority />
+          </li>
+        </ul>
         <p className="hero-present">PRESENT</p>
         <h1 id="cruise-title"><span>LAGOS</span><span>LANDING</span></h1>
         <div className="campaign-season"><span>DECEMBER</span><span>2026</span></div>
@@ -39,17 +52,17 @@ export function CruiseLanding({ focus }: { focus?: "december-16" | "december-21"
             <a href="#december-16" className="programme-row programme-fomo">
               <span className="programme-mark" aria-hidden="true">01</span>
               <span className="programme-name">“FOMO” STARTS HERE<span className="programme-jump">TABLE ENQUIRIES</span></span>
-              <span className="programme-date"><strong>16TH</strong><span>DECEMBER</span></span>
+              <span className="programme-date"><strong>16<span className="date-ordinal">th</span></strong><span>DECEMBER</span></span>
             </a>
             <a href="#december-21" className="programme-row programme-fever">
               <span className="programme-mark" aria-hidden="true">02</span>
               <span className="programme-name">TROPICAL FEVER<span className="programme-jump">TICKETS</span></span>
-              <span className="programme-date"><strong>21ST</strong><span>DECEMBER</span></span>
+              <span className="programme-date"><strong>21<span className="date-ordinal">st</span></strong><span>DECEMBER</span></span>
             </a>
             <div className="programme-row programme-announcement">
               <span className="programme-mark" aria-hidden="true">03</span>
               <span className="programme-name">LAST CALL<span className="programme-soon">DETAILS COMING SOON</span></span>
-              <span className="programme-date"><strong>28TH</strong><span>DECEMBER</span></span>
+              <span className="programme-date"><strong>28<span className="date-ordinal">th</span></strong><span>DECEMBER</span></span>
             </div>
           </nav>
           <div className="campaign-action">
@@ -66,7 +79,7 @@ export function CruiseLanding({ focus }: { focus?: "december-16" | "december-21"
         <p className="night-index" aria-hidden="true"><span>NIGHT</span><strong>01</strong></p>
         <section className="cruise-intro event-block" aria-labelledby="intro-16-title">
           <div className="intro-caption">
-            <span className="intro-monogram" aria-hidden="true">16</span>
+            <span className="intro-monogram" aria-hidden="true">16<span className="intro-ordinal">th</span></span>
             <p className="kicker">16 DECEMBER 2026 / TABLES</p>
           </div>
           <div>
@@ -98,7 +111,7 @@ export function CruiseLanding({ focus }: { focus?: "december-16" | "december-21"
             <p>Join us on 21 December. Find your ticket release and make your landing.</p>
           </div>
           <div className="intro-caption">
-            <span className="intro-monogram" aria-hidden="true">21</span>
+            <span className="intro-monogram" aria-hidden="true">21<span className="intro-ordinal">st</span></span>
             <p className="kicker">21 DECEMBER 2026 / TICKETS</p>
           </div>
         </section>
