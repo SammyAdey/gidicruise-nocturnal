@@ -36,9 +36,6 @@ export function CruiseLanding({ focus }: { focus?: "december-16" | "december-21"
           <li>
             <Image className="partner-logo partner-logo-beat" src="/images/partners/the-beat-group.png" alt="The Beat Group" width={799} height={674} sizes="(max-width: 760px) 28vw, 132px" priority />
           </li>
-          <li>
-            <Image className="partner-logo partner-logo-clones" src="/images/partners/clones.png" alt="Clones" width={545} height={820} sizes="(max-width: 760px) 22vw, 100px" priority />
-          </li>
         </ul>
         <p className="hero-present">PRESENT</p>
         <h1 id="cruise-title"><span>LAGOS</span><span>LANDING</span></h1>
@@ -120,13 +117,13 @@ export function CruiseLanding({ focus }: { focus?: "december-16" | "december-21"
           <div className="ticket-heading">
             <p className="kicker">21 DECEMBER / TICKETS</p>
             <h2 id="tickets-title">Make your<br />landing.</h2>
-            <p>300 TICKETS ACROSS THREE RELEASES</p>
+            <p>THREE RELEASES</p>
           </div>
           <div className="ticket-options">
             <p className="booking-note">Find your release.</p>
             {ticketReleases.map(ticket => (
               <div className="ticket-row" key={ticket.name}>
-                <span>{ticket.name}<span className="ticket-description">{ticket.quantity} TICKETS ALLOCATED</span></span>
+                <span>{ticket.name}</span>
                 <span className="ticket-price">{naira(ticket.price)}</span>
               </div>
             ))}
@@ -142,7 +139,6 @@ export function CruiseLanding({ focus }: { focus?: "december-16" | "december-21"
                 </ExaTicketButton>
               )
               : <p className="form-message">Ticket sales are opening soon. The booking link will appear here when live.</p>}
-            <p className="ticket-footnote">Release allocations shown above. Current availability is confirmed at checkout.</p>
           </div>
         </section>
       </div>
