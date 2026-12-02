@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { enquiryEnvironment } from "@/lib/site-config";
 import { submitEnquiry } from "@/lib/table-enquiries";
 
 export async function POST(request: Request) {
@@ -23,7 +24,7 @@ export async function POST(request: Request) {
       chunks.push(value);
     }
     const body = JSON.parse(Buffer.concat(chunks).toString("utf8"));
-    const result = await submitEnquiry(body, process.env);
+    const result = await submitEnquiry(body, enquiryEnvironment());
     return respond(result.body, result.status);
   } catch {
     return respond({ error: "Couldn’t read your form. Please try again." }, 400);

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { bookingUrl, exaTicketCheckout, naira, ticketReleases } from "@/lib/events";
+import { enquiryEnvironment, siteConfig } from "@/lib/site-config";
 import { enquiriesConfigured } from "@/lib/table-enquiries";
 import { TableEnquiryForm } from "./TableEnquiryForm";
 import { ExaTicketButton } from "./ExaTicketButton";
@@ -8,9 +9,9 @@ import { RsvpStatus } from "./RsvpStatus";
 import { ScrollToEvent } from "./ScrollToEvent";
 
 export function CruiseLanding({ focus }: { focus?: "december-16" | "december-21" } = {}) {
-  const tickets = exaTicketCheckout(process.env.GIDICRUISE_DEC21_TICKETS_URL);
-  const rsvpUrl = bookingUrl(process.env.GIDICRUISE_DEC16_RSVP_URL);
-  const enquiriesAvailable = enquiriesConfigured(process.env);
+  const tickets = exaTicketCheckout(siteConfig.ticketsUrl);
+  const rsvpUrl = bookingUrl(siteConfig.rsvpUrl);
+  const enquiriesAvailable = enquiriesConfigured(enquiryEnvironment());
 
   return (
     <main className="cruise-landing" id="top">
